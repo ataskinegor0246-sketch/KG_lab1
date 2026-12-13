@@ -20,7 +20,7 @@ def baricentcricCoord(x:np.uint8,y:np.uint8,
     lambda1 = (((x0-x2)*(y-y2))-((x-x2)*(y0-y2)))/denominator
     lambda2 = 1.0 - lambda0 - lambda1
 
-    return np.array([lambda0, lambda1, lambda2])
+    return np.array((lambda0, lambda1, lambda2))
 
 @njit(cache=True)
 def cross(vec1: np.ndarray, 
@@ -46,7 +46,7 @@ def norm(vec: np.ndarray) -> np.float64:
 def draw_line(x0:np.uint8, y0:np.uint8, 
               x1:np.uint8, y1:np.uint8, 
               image: np.ndarray
-              ) -> np.ndarray:
+              ) -> int:
     L = max(abs(floor(x0) - floor(x1)), abs(floor(y0) - floor(y1))) + 1
     if L == 1:
         image[y0, x0] = 0
@@ -56,7 +56,7 @@ def draw_line(x0:np.uint8, y0:np.uint8,
             image[floor(y),floor(x)] = [0,255,0]
             x += ((x1-x0)/L)
             y += ((y1-y0)/L)
-    return np.array()
+    return 0
 
 @njit(cache=True)
 def normal(x0:np.float64, y0:np.float64,z0:np.float64,
@@ -78,7 +78,7 @@ def drawTriangle(image: np.ndarray,
                 x1:np.float64, y1:np.float64,z1:np.float64,
                 x2:np.float64, y2:np.float64,z2:np.float64, 
                 ZBuffer: np.ndarray,color: int
-                ) -> np.ndarray:
+                ) -> 0:
     MaxHeight = image.shape[0]
     MaxWidth = image.shape[1]
     xmin = floor(min(x0,min(x1,x2))) if min(x0,min(x1,x2)) > 0 else 0
@@ -95,7 +95,7 @@ def drawTriangle(image: np.ndarray,
                 if Z < ZBuffer[j ,i]:
                     image[j,i] = color
                     ZBuffer[j ,i] = Z
-    return np.array(0)
+    return 0
 
 
 @njit(cache=True)
@@ -107,7 +107,7 @@ def renderScenePerspective(vertex: np.ndarray,
                 colorR: np.uint8, 
                 colorG: np.uint8,
                 colorB: np.uint8
-                ) -> np.ndarray:
+                ) -> int:
     width = ingMat.shape[1]/2
     height = ingMat.shape[0]/2
 
@@ -145,7 +145,7 @@ def renderScenePerspective(vertex: np.ndarray,
                         px1,py1,z1,
                         px2,py2,z2,
                         color=color, ZBuffer=ZBuffer)
-    return np.array(0)
+    return 0
 
 @njit(cache=True)
 def renderSceneParallel(vertex: np.ndarray, 
@@ -157,7 +157,7 @@ def renderSceneParallel(vertex: np.ndarray,
                 colorR: np.uint8, 
                 colorG: np.uint8,
                 colorB: np.uint8
-                ) -> np.ndarray:
+                ) -> int:
     width = ingMat.shape[1]/2
     height = ingMat.shape[0]/2
 
@@ -195,7 +195,7 @@ def renderSceneParallel(vertex: np.ndarray,
                         px1,py1,z1,
                         px2,py2,z2,
                         color=color, ZBuffer=ZBuffer)
-    return np.array(0)
+    return 0
 
 def rotate(x:np.float64,
              y:np.float64,
